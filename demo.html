@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Enquiry Widget — Demo</title>
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,Inter,sans-serif;max-width:720px;margin:60px auto;padding:0 20px;color:#222;line-height:1.6}
+  h1{font-size:28px}
+  code{background:#f2f2f2;padding:2px 6px;border-radius:4px;font-size:13px}
+  pre{background:#1e1e1e;color:#e6e6e6;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px}
+</style>
+</head>
+<body>
+  <h1>WhatsApp Enquiry Widget — Demo</h1>
+  <p>Look at the bottom-right corner of this page — the floating WhatsApp button and
+     greeting popup were added with <strong>zero</strong> extra markup, just the
+     script tag below.</p>
+
+  <h2>Usage — Option A: script tag + data attributes</h2>
+  <pre>&lt;script src="whatsapp-widget.js"
+  data-phone="919953223647"
+  data-name="SpinTripp Support"
+  data-greeting="Hi! Planning a Chardham trip? Ask us anything 🙏"
+  data-message="Hi, I'd like to know more about your packages."
+  data-color="#580869"
+  data-delay="3000"&gt;&lt;/script&gt;</pre>
+
+  <h2>Usage — Option B: JS API (multiple departments)</h2>
+  <pre>&lt;script src="whatsapp-widget.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  WhatsAppWidget.init({
+    phone: "919953223647",
+    name: "SpinTripp",
+    greeting: "Which can we help you with?",
+    departments: [
+      { label: "📦 Package Enquiry", phone: "919953223647", message: "Hi, I want to know about your Chardham packages." },
+      { label: "🆘 Existing Booking Support", phone: "919953223647", message: "Hi, I need help with my existing booking." }
+    ]
+  });
+&lt;/script&gt;</pre>
+
+  <h2>Config options</h2>
+  <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px">
+    <tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    <tr><td><code>phone</code></td><td>string</td><td>required</td><td>Full number with country code, digits only</td></tr>
+    <tr><td><code>name</code></td><td>string</td><td>"Chat with us"</td><td>Header title in the popup</td></tr>
+    <tr><td><code>avatarUrl</code></td><td>string</td><td>""</td><td>Optional circular avatar image</td></tr>
+    <tr><td><code>greeting</code></td><td>string</td><td>friendly default</td><td>Message bubble text</td></tr>
+    <tr><td><code>message</code></td><td>string</td><td>generic</td><td>Pre-filled text sent to WhatsApp</td></tr>
+    <tr><td><code>position</code></td><td>"left"|"right"</td><td>"right"</td><td>Which corner the button sits in</td></tr>
+    <tr><td><code>color</code></td><td>string</td><td>#25D366</td><td>Accent color (button + header)</td></tr>
+    <tr><td><code>showPopup</code></td><td>boolean</td><td>true</td><td>Show the greeting popup vs. direct-open on click</td></tr>
+    <tr><td><code>popupDelay</code></td><td>number (ms)</td><td>2500</td><td>Auto-open delay; set &lt;0 to disable auto-open</td></tr>
+    <tr><td><code>departments</code></td><td>array</td><td>[]</td><td>Multiple routing options instead of one CTA</td></tr>
+  </table>
+
+  <!-- The widget itself: configured via data attributes, no extra code needed -->
+  <script src="whatsapp-widget.js"
+    data-phone="919953223647"
+    data-name="SpinTripp Support"
+    data-greeting="Hi! Planning a Chardham trip? Ask us anything 🙏"
+    data-message="Hi, I'd like to know more about your packages."
+    data-color="#580869"
+    data-delay="3000"></script>
+</body>
+</html>
